@@ -21,6 +21,26 @@ Pitstop services can be set up by using three methods one by running through doc
    # apt install docker.io docker-compose -y 
    # docker-compose up
    ``` 
+   To test the application open UI in local browser:
+
+   * **RabbitMQ** - ```http://ec2 instance IP:15672```
+          
+     ![Rabbitmq](https://user-images.githubusercontent.com/53863764/213411293-d02b1f2e-5c18-40c3-a454-0c837bafaad7.png)
+
+
+   * **Pitstop webapp** - ```http://ec2 instance IP:7005```
+
+     ![Pitstop_home](https://user-images.githubusercontent.com/53863764/213411389-83597b5f-c0cd-40d9-b4d6-a307840180cd.png)
+
+
+   * **Maildev** - ```http://ec2 instance IP:4000```
+ 
+     ![maildev](https://user-images.githubusercontent.com/53863764/213411421-56f590c9-1321-4ade-bf4e-2ce581ad2f55.png)
+
+
+   * **Seq** - ```http://ec2 instance IP:5341```
+
+     ![Seq](https://user-images.githubusercontent.com/53863764/213411467-096d07e1-4036-4da0-b734-269f1f77ca0b.png)
 
    **Note**:- Modify the docker-compose.yml file with the these changes as maildev supports arm64 platform from 1.1.1 version and it runs on 1080 port without these changes the maildev UI will not work. 
 
@@ -34,6 +54,20 @@ Pitstop services can be set up by using three methods one by running through doc
        # ./start-all.sh --nomesh 
        # kubectl get pods -n pitstop
        ``` 
+       To test the application open UI in local browser:
+
+       * **RabbitMQ** - ```http://ec2 instance IP:30001```
+
+
+       * **Pitstop webapp** - ```http://ec2 instance IP:7005```
+
+     
+       * **Maildev** - ```http://ec2 instance IP:30002```
+
+
+       * **Seq** - ```http://ec2 instance IP:30003```
+
+
    * **AKS (Azure Kubernetes Service)**
 
        To deploy the services on AKS first we need to create a cluster and install the required dependencies. Please refer [this document](https://github.com/zachlas/arm-software-developers-ads/tree/main/content/learning-paths/server-and-cloud/aks) for the same. After this run the below-mentioned command to deploy the services by going to the ```Pitstop/src/k8s``` directory and Checking the status of the application.
@@ -42,3 +76,16 @@ Pitstop services can be set up by using three methods one by running through doc
        # ./start-all.sh --nomesh 
        # kubectl get pods -n pitstop
        ``` 
+
+       To test the application open UI in local browser:
+
+       * **RabbitMQ** - ```http://ec2 instance IP:30001```
+
+
+       * **Pitstop webapp** - ```http://ec2 instance IP:7005```
+
+     
+       * **Maildev** - ```http://ec2 instance IP:30002```
+
+
+       * **Seq** - ```http://ec2 instance IP:30003```
