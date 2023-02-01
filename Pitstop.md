@@ -58,17 +58,24 @@ Pitstop services can be set up by using three methods one by running through doc
 
        * **RabbitMQ** - ```http://ec2 instance IP:30001```
 
+         ![rabbitmq](https://user-images.githubusercontent.com/53863764/216035162-1a1ebe8c-38af-4818-afc9-ddbbf8781a51.png)
+
 
        * **Pitstop webapp** - ```http://ec2 instance IP:7005```
 
+         ![webapp](https://user-images.githubusercontent.com/53863764/216035175-818e1e32-50ef-4177-9b19-5f44807430c4.png)
      
        * **Maildev** - ```http://ec2 instance IP:30002```
 
+         ![maildev_invoice_test_final](https://user-images.githubusercontent.com/53863764/216035204-a3396595-ad40-4e5e-b7a3-51eabf5f5a86.png)
 
        * **Seq** - ```http://ec2 instance IP:30003```
 
+         ![seq](https://user-images.githubusercontent.com/53863764/216035259-3ca64a3e-c3cf-4f4e-9940-dbf6dccfbee9.png)
+
 
    * **AKS (Azure Kubernetes Service)**
+
 
        To deploy the services on AKS first we need to create a cluster and install the required dependencies. Please refer [this document](https://github.com/zachlas/arm-software-developers-ads/tree/main/content/learning-paths/server-and-cloud/aks) for the same. After this run the below-mentioned command to deploy the services by going to the ```Pitstop/src/k8s``` directory and Checking the status of the application.
 
