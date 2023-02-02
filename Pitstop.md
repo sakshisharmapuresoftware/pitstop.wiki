@@ -42,7 +42,7 @@ Pitstop services can be set up by using three methods one by running through doc
 
      ![Seq](https://user-images.githubusercontent.com/53863764/213411467-096d07e1-4036-4da0-b734-269f1f77ca0b.png)
 
-   **Note**:- Modify the docker-compose.yml file with the these changes as maildev supports arm64 platform from 1.1.1 version and it runs on 1080 port without these changes the maildev UI will not work. 
+   **Note**:- Modify the docker-compose.yml file with the [these changes](https://github.com/ossdev07/ARMFAAS/issues/1348#issuecomment-1308816993) as maildev supports arm64 platform from 1.1.1 version and it runs on 1080 port without these changes the maildev UI will not work. 
 
 -  **Deploy services using Kubernetes**
 
@@ -61,7 +61,7 @@ Pitstop services can be set up by using three methods one by running through doc
          ![rabbitmq](https://user-images.githubusercontent.com/53863764/216035162-1a1ebe8c-38af-4818-afc9-ddbbf8781a51.png)
 
 
-       * **Pitstop webapp** - ```http://ec2 instance IP:7005```
+       * **Pitstop webapp** - ```http://ec2 instance IP:31845```
 
          ![webapp](https://user-images.githubusercontent.com/53863764/216035175-818e1e32-50ef-4177-9b19-5f44807430c4.png)
      
@@ -73,6 +73,7 @@ Pitstop services can be set up by using three methods one by running through doc
 
          ![seq](https://user-images.githubusercontent.com/53863764/216035259-3ca64a3e-c3cf-4f4e-9940-dbf6dccfbee9.png)
 
+       **Note**:- Apply this [patch](https://github.com/sakshisharmapuresoftware/pitstop/blob/main/patch/my-patch.diff) before deploying the services as directly the pods will crash.
 
    * **AKS (Azure Kubernetes Service)**
 
