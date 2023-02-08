@@ -16,6 +16,7 @@ Pitstop services can be set up by using three methods one by running through doc
     **2.** cd maildev 
 
     **3.** vim Dockerfile (Modify the Dockerfile with below changes)
+
            ```
            diff --git a/Dockerfile b/Dockerfile
            index 91add17..4c677ce 100644
@@ -44,6 +45,33 @@ Pitstop services can be set up by using three methods one by running through doc
      ```
      # docker tag maildev-arm64:1.1.0 <docker hub username>/maildev-arm64:1.1.0 && \
      docker rmi maildev-arm64:1.1.0 && docker push <docker hub username>/maildev-arm64:1.1.0
+     
+     # docker tag pitstop/webapp <docker hub username>/webapp && \
+     docker rmi pitstop/webapp && docker push <docker hub username>/webapp
+
+     # docker tag pitstop/invoiceservice <docker hub username>/invoiceservice && \
+     docker rmi pitstop/invoiceservice && docker push <docker hub username>/invoiceservice
+
+     # docker tag pitstop/auditlogservice <docker hub username>/auditlogservice && \
+     docker rmi pitstop/auditlogservice && docker push <docker hub username>/auditlogservice
+
+     # docker tag pitstop/notificationservice <docker hub username>/notificationservice && \
+     docker rmi pitstop/notificationservice && docker push <docker hub username>/notificationservice
+
+     # docker tag pitstop/vehiclemanagementapi <docker hub username>/vehiclemanagementapi && \
+     docker rmi pitstop/vehiclemanagementapi && docker push <docker hub username>/vehiclemanagementapi
+
+     # docker tag pitstop/customermanagementapi <docker hub username>/customermanagementapi && \
+     docker rmi pitstop/customermanagementapi && docker push <docker hub username>/customermanagementapi
+  
+     # docker tag pitstop/workshopmanagementapi <docker hub username>/workshopmanagementapi && \
+     docker rmi pitstop/workshopmanagementapi && docker push <docker hub username>/workshopmanagementapi
+
+     # docker tag pitstop/timeservice <docker hub username>/timeservice && \
+     docker rmi pitstop/timeservice && docker push <docker hub username>/timeservice
+
+     # docker tag pitstop/workshopmanagementeventhandler <docker hub username>/workshopmanagementeventhandler && \
+     docker rmi pitstop/workshopmanagementeventhandler && docker push <docker hub username>/workshopmanagementeventhandler
      ```
 
 **4.**  **Now deploy the services** 
