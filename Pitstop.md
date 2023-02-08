@@ -9,10 +9,44 @@ Pitstop services can be set up by using three methods one by running through doc
 ```` 
 **2.**  **Building the docker images**
 
-``` 
-# ./RebuildAllDockerImages.sh 
-``` 
-**3.**  **Now deploy the services** 
+ -  **Building arm64 maildev v1.1.0 image**
+
+    **1.** git clone https://github.com/maildev/maildev/tree/v1.1.0
+
+    **2.** cd maildev 
+
+    **3.** vim Dockerfile (Modify the Dockerfile with below changes)
+           ```
+           diff --git a/Dockerfile b/Dockerfile
+           index 91add17..4c677ce 100644
+           --- a/Dockerfile
+           +++ b/Dockerfile
+           @@ -10,7 +10,8 @@ ADD package.json /usr/src/app/
+           RUN npm install && \
+           npm prune && \
+           -    npm cache clean \
+           +    npm cache clean --force && \
+           +    npm cache verify \
+                rm -rf /tmp/*
+           ```
+
+     **4.** docker build -t maildev-arm64:1.1.0 .
+
+
+-  **Building rest of the docker images**
+
+     ``` 
+     # ./RebuildAllDockerImages.sh 
+     ``` 
+**3.**  **Push the images** 
+- To test the micro-services over multiple methods, docker images must present in docker hub with the first two point mentioned in quick start section. To build the docker images refer to Building the docker images section of this wiki. Check all the images are created using this command ``` docker images | grep “name” ```. Now push all the images to your local docker hub repository using below mentioned command:-
+
+     ```
+     # docker tag maildev-arm64:1.1.0 <docker hub username>/maildev-arm64:1.1.0 && \
+     docker rmi maildev-arm64:1.1.0 && docker push <docker hub username>/maildev-arm64:1.1.0
+     ```
+
+**4.**  **Now deploy the services** 
 
 -  **Deploy services using docker-compose**
 
