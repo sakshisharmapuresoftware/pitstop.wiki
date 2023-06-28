@@ -159,3 +159,60 @@ Pitstop services can be set up by using three methods one by running through doc
 
 
        * **Seq** - ```http://ec2 instance IP:30003```
+
+# 2. Performance Testing using Locust.io
+
+To run the locust first we need to install some dependencies to run the script. Please run the below mentioned commands to install the dependencies.
+
+```
+# sudo apt install python3-locust
+# pip3 install locust == 2.14.2
+# pip3 install faker
+```
+
+### 2.1. Creating Multiple fake customers using locust
+
+First, we need to create a python file that will store the host IP and the number of customers which we want to create.  Please use the below mentioned command to create a file. Make sure to put the ec2 instance IP in the host.
+
+```
+# cat <<EOF> environmentVariable.py
+host = "<EC2 Instance IP>"
+user = 20
+EOF
+```
+Now create a python script that will register customers. Please use this script to create a python file with the name ```register_customer.py```.
+
+This script will also store the details of all the customers we have registered using this script in ```customer_details.json```. To run the script use below mentioned command.
+```
+# locust -f register_customer.py
+```
+
+The service will open at port ```8089```. To view the locust open this ```http://<EC2-Instance IP>:8089``` URL in your local browser.
+
+
+![locust_start_page_amd64_customer](https://github.com/sakshisharmapuresoftware/pitstop/assets/53863764/25487c9a-4165-4da6-b0fd-50d268779202)
+
+For this test, we have set the number of users as 100 and the swan rate to 20 you can also increase or decrease the value to change the load. After setting up the vales click on “Start swarming”. This will start the locust script.
+
+![locust-customer](https://github.com/sakshisharmapuresoftware/pitstop/assets/53863764/ac37d05d-0844-4488-95eb-a3c19c8204ac)
+
+This UI is showing the results of load/performance testing of the Pitstop customers management service. 
+
+To stop the test click on stop or ```ctrl+c``` in the terminal in which locust service is running.
+
+### 2.2. Locust script to register vehicle
+
+To register the vehicle first we need to register the customers by using [above script](https://github.com/sakshisharmapuresoftware/pitstop/wiki/Pitstop/_edit#31-creating-multiple-fake-customers-using-locust). After the vehicle registration we can view the vehicles's details and we can view the customer linked to that vehicle too. For this test, we will take use of ```vehicle_details.json``` file which has the details required to register vehicles. Please use this script to create a python file with the name ```register_vehicle.py```.
+
+To run the script use below mentioned command to run the script.
+```
+# locust -f register_vehicle.py
+```
+
+The service will open at port ```8089```. To view the locust open this ```http://<EC2-Instance IP>:8089``` URL in your local browser. For this test, we have set the number of users as 1 and the swan rate to 1 you can also increase or decrease the value to change the load. After setting up the vales click on “Start swarming” and it will start the locust script. 
+
+This UI is showing the results of load/performance testing of the Pitstop vehicle Management service.
+
+![locust-vehicle](https://github.com/sakshisharmapuresoftware/pitstop/assets/53863764/4550e252-35d2-40b8-88ec-68c7869496c1)
+
+For more details about the vehicles/customers, some logs will be coming in the terminal. Also [Pitstop webapp](http://<EC2-Instance IP>:7005/VehicleManagement) will be displaying which vehicle is registered under which customers.
